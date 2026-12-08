@@ -94,3 +94,21 @@ curl -s -b cookies.txt http://127.0.0.1:8080/auth/bilibili/status
 ```
 
 已登录用户可随时调用 `POST /auth/bilibili/init` 切换到新账号。
+
+## 退出登录
+
+```http
+POST /auth/bilibili/logout
+```
+
+清除本机保存的 B 站 Cookie 与 refresh token，并停止自动刷新，会话回到 `idle`。正在进行的录制不会中断；之后需要登录的操作会以未登录状态进行。B 站服务器上的登录状态不受影响。
+
+- 成功：`200 OK`，响应体与 `GET /auth/bilibili/status` 相同（`authenticated: false`，`state: idle`）
+- `400` — 当前为 `anonymous` 模式，没有可清除的凭据
+- `409` — 有二维码登录正在进行，等它结束后再退出
+
+同一时间只能进行一个登录或退出操作。登录进行中调用退出会被立刻拒绝（`409`），反之亦然；两个请求都不会互相等待。
+
+```bash
+curl -i -b cookies.txt -X POST http://127.0.0.1:8080/auth/bilibili/logout
+```
