@@ -1,15 +1,21 @@
 ---
 title: API 概述
-description: REST API 概览、Swagger UI 与认证说明
+description: REST API 概览、OpenAPI 规范与认证说明
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
 bilirec 提供完整的 RESTful API，供程序调用、脚本控制或自行编写管理界面。在 Android 上嵌入后端时，可先通过 [Android 库接口](/zh-cn/development/android-library/) 启动服务，再调用本文档中的 HTTP API（或直接使用 [bilirec-web](https://app.bilirec.org/) 等现成前端）。
 
-## Swagger UI
+## OpenAPI 规范
 
-服务器运行时，在根路径 `/` 提供 Swagger UI — 在浏览器中打开 `http://your-host:8080/` 即可查看与测试所有 API。
+服务不内置 Swagger UI。运行时在 `/docs/swagger.json` 提供 OpenAPI 规范（缓存 1 小时），可导入 [Postman](https://www.postman.com/)、[Apifox](https://apifox.com/) 或 IDE 插件进行调试。
+
+```bash
+curl -O http://localhost:8080/docs/swagger.json
+```
+
+根路径 `/` 仅返回 `OK`，可用于健康探测。
 
 ## 认证
 
@@ -38,5 +44,5 @@ bilirec 提供完整的 RESTful API，供程序调用、脚本控制或自行编
 - 错误响应通常为 JSON：`{"error": "描述信息"}`
 
 <Aside type="tip">
-推荐使用 Swagger UI 交互式测试 API。本文档提供详细的端点说明与 curl 示例。
+推荐把 `/docs/swagger.json` 导入 Postman 或 Apifox 交互式测试 API。本文档提供详细的端点说明与 curl 示例。
 </Aside>
