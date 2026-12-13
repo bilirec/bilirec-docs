@@ -52,10 +52,8 @@ GET /room/:roomID/resolve
 POST /room/infos
 Content-Type: application/json
 
-{ "roomIDs": [123, 456, 789] }
+{ "room_ids": [123, 456, 789] }
 ```
-
-支持 query：`?roomIDs=123,456,789` 或 JSON `{"roomIDs":[...]}`（也接受 `room_ids`、`roomIds`）。
 
 ```json
 {
@@ -83,9 +81,12 @@ GET /room/:roomID/live
 
 ```http
 POST /room/lives
+Content-Type: application/json
+
+{ "room_ids": [123, 456] }
 ```
 
-支持 query 或 JSON payload，响应：`{"123": true, "456": false}`
+响应：`{"123": true, "456": false}`
 
 ```json
 {
