@@ -49,6 +49,10 @@ const sidebar = [
 		],
 	},
 	{
+		label: '第三方工具',
+		items: [{ slug: 'guides/third-party-tools' }],
+	},
+	{
 		label: '配置与调优',
 		translations: { 'zh-tw': '配置與調優' },
 		items: [
