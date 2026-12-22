@@ -73,7 +73,7 @@ USERNAME=admin
 PASSWORD=请改为强密码
 VIEWER_USERNAME=guest
 VIEWER_PASSWORD=请改为强密码
-JWT_SECRET=请改为随机长字符串
+# JWT_SECRET 推荐留空（SECRET_DIR/_jwt_secret 不存在时自动随机生成）；该环境变量仅作过渡期保留，未来将逐步废除
 
 DANMAKU_OUTPUT_FORMAT=jsonl
 CONVERT_TO_MP4=true
