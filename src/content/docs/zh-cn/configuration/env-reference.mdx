@@ -71,7 +71,7 @@ tableOfContents: false
 | `PASSWORD` | 可选：启用用户名/密码认证时的密码 | (未设置) |
 | `VIEWER_USERNAME` | 可选：仅查看权限的访客用户名 | (未设置) |
 | `VIEWER_PASSWORD` | 可选：仅查看权限的访客密码 | (未设置) |
-| `JWT_SECRET` | JWT 签名密钥 | `bilirec_secret` |
+| `JWT_SECRET` | JWT 签名密钥（过渡期兼容参数，未来将逐步废除）。推荐留空，程序会在 `SECRET_DIR/_jwt_secret` 不存在时自动随机生成并持久化；`PRODUCTION_MODE=true` 时禁止旧默认值或少于 32 字节的密钥 | 留空时自动生成（保存至 `SECRET_DIR/_jwt_secret`） |
 | `DEBUG` | 调试模式（详见 [开发与调试](/zh-cn/development/debugging/)） | `false` |
 | `CHECK_UPDATE` | 启动时是否检查 GitHub Release 是否有新版本；仅**官方 release 构建**（已嵌入版本号）时有效。未设置时桌面/Docker 默认 `true`，Android 默认 `false`。设为 `false` 可关闭启动检查，仍可通过 [POST /version/check](/zh-cn/api/version/) 手动检查 | 桌面/Docker：未设置视为 `true`；Android：`false` |
 | `GITHUB_API_URL` | 可选：检查更新时使用的 GitHub API 地址。留空则官方默认。影响启动检查与 `POST /version/check`。详见 [版本与更新检查](/zh-cn/api/version/#无法直连-github-时github_api_url) | （未设置，等同官方 API） |

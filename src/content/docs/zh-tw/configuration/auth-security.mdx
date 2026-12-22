@@ -13,7 +13,7 @@ import { Aside } from '@astrojs/starlight/components';
 | `PASSWORD` | 管理員密碼 | (未設定) |
 | `VIEWER_USERNAME` | 只讀訪客用戶名 | (未設定) |
 | `VIEWER_PASSWORD` | 只讀訪客密碼 | (未設定) |
-| `JWT_SECRET` | JWT 簽名密鑰 | `bilirec_secret` |
+| `JWT_SECRET` | JWT 簽名密鑰（過渡期兼容參數，未來將逐步廢除；推薦留空自動生成至 `SECRET_DIR/_jwt_secret`） | 自動生成（`SECRET_DIR/_jwt_secret`） |
 
 設定 `USERNAME` 和 `PASSWORD` 後，存取 API 需要先登入。Web 管理頁通過登入接口驗證帳號密碼。
 
@@ -54,11 +54,12 @@ import { Aside } from '@astrojs/starlight/components';
 PRODUCTION_MODE=true
 USERNAME=admin
 PASSWORD=你的強密碼
-JWT_SECRET=一個固定的長隨機字符串
 FRONTEND_URLS=https://app.bilirec.org
+# JWT_SECRET 推薦留空：SECRET_DIR/_jwt_secret 不存在時會自動隨機生成並持久化
+# JWT_SECRET 環境變數僅作為過渡期兼容參數保留，未來版本將逐步廢除
 ```
 
-`JWT_SECRET` 建議在首次部署時設定並長期保持不變；若重啟後改了密鑰，需要重新登入。
+預設情況下，留空 `JWT_SECRET` 會在 `SECRET_DIR/_jwt_secret` 不存在時自動生成 32 字節隨機密鑰並以 `0600` 權限持久化，重啟後自動複用；若 `SECRET_DIR` 丟失或更換了密鑰，只需重新登入，不影響錄製數據。`JWT_SECRET` 環境變數目前僅作為過渡期兼容參數暫時保留，未來將逐步廢除並統一由密鑰檔案管理。開啟 `PRODUCTION_MODE=true` 時，若仍設定了舊預設值或少於 32 字節的密鑰，後端會直接報錯拒絕啟動。
 
 ## B 站登入
 

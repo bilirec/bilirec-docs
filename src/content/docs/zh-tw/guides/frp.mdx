@@ -55,8 +55,8 @@ FRP_ENABLED=true
 PRODUCTION_MODE=true
 USERNAME=你的用戶名
 PASSWORD=你的密碼
-JWT_SECRET=一個固定的長隨機字符串
 FRONTEND_URLS=https://app.bilirec.org
+# JWT_SECRET 推薦留空（SECRET_DIR/_jwt_secret 不存在時自動隨機生成）；該環境變數僅作過渡期保留，未來將逐步廢除
 ```
 
 若使用 FRP，再加上 `FRP_ENABLED=true`。寫入 `.env` 後**重啟 bilirec**，在登入頁填入**當前**的後端地址再登入（FRP 每次重啟子域名可能變化）。

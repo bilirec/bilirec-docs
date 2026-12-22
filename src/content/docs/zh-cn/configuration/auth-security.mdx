@@ -13,7 +13,7 @@ import { Aside } from '@astrojs/starlight/components';
 | `PASSWORD` | 管理员密码 | (未设置) |
 | `VIEWER_USERNAME` | 只读访客用户名 | (未设置) |
 | `VIEWER_PASSWORD` | 只读访客密码 | (未设置) |
-| `JWT_SECRET` | JWT 签名密钥 | `bilirec_secret` |
+| `JWT_SECRET` | JWT 签名密钥（过渡期兼容参数，未来将逐步废除；推荐留空自动生成至 `SECRET_DIR/_jwt_secret`） | 自动生成（`SECRET_DIR/_jwt_secret`） |
 
 设置 `USERNAME` 和 `PASSWORD` 后，访问 API 需要先登录。Web 管理页通过登录接口验证账号密码。
 
@@ -54,11 +54,12 @@ import { Aside } from '@astrojs/starlight/components';
 PRODUCTION_MODE=true
 USERNAME=admin
 PASSWORD=你的强密码
-JWT_SECRET=一个固定的长随机字符串
 FRONTEND_URLS=https://app.bilirec.org
+# JWT_SECRET 推荐留空：SECRET_DIR/_jwt_secret 不存在时会自动随机生成并持久化
+# JWT_SECRET 环境变量仅作为过渡期兼容参数保留，未来版本将逐步废除
 ```
 
-`JWT_SECRET` 建议在首次部署时设定并长期保持不变；若重启后改了密钥，需要重新登录。
+默认情况下，留空 `JWT_SECRET` 会在 `SECRET_DIR/_jwt_secret` 不存在时自动生成 32 字节随机密钥并以 `0600` 权限持久化，重启后自动复用；若 `SECRET_DIR` 丢失或更换了密钥，只需重新登录，不影响录制数据。`JWT_SECRET` 环境变量目前仅作为过渡期兼容参数暂时保留，未来将逐步废除并统一由密钥文件管理。开启 `PRODUCTION_MODE=true` 时，若仍设置了旧默认值或少于 32 字节的密钥，后端会直接报错拒绝启动。
 
 ## B 站登录
 
