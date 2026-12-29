@@ -55,7 +55,7 @@ PRODUCTION_MODE=true
 FRONTEND_URLS=https://app.bilirec.org
 USERNAME=admin
 PASSWORD=你的强密码
-JWT_SECRET=一个固定的长随机字符串
+# JWT_SECRET 推荐留空（SECRET_DIR/_jwt_secret 不存在时自动随机生成）；该环境变量仅作过渡期保留，未来将逐步废除
 ```
 
 **自定义 FRP：**
