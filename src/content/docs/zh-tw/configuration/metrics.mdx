@@ -110,8 +110,8 @@ Go 運行時與行程資源指標由 [VictoriaMetrics/metrics](https://github.co
 |------|------|------|
 | `bilirec_room_stream_bytes_total` | counter | 從直播 TCP 讀入的字節數（進入寫入管線之前）。停錄後仍留在 `/metrics`，同房間下場繼續累加 |
 | `bilirec_room_stream_bytes_written_total` | counter | 實際寫入磁碟的字節數（含切檔）。停錄後仍留在 `/metrics`，同房間下場繼續累加 |
-| `bilirec_room_stream_timestamp_jumps_total` | counter | 媒體時間軸正跳變次數（FLV 正向跳變、fMP4 tfdt 異常、HLS 漏片等，`delta > 0`） |
-| `bilirec_room_stream_timestamp_jump_collapsed_seconds_total` | counter | 正跳變摺疊掉的媒體時間（秒，各來源估算間隔累加） |
+| `bilirec_room_stream_timestamp_jumps_total` | counter | 媒體時間軸正跳變次數（`delta > 0`）。FLV 看時間戳正向跳變，fMP4 看 tfdt 實測，HLS-TS 看播放列表序列缺口 |
+| `bilirec_room_stream_timestamp_jump_collapsed_seconds_total` | counter | 正跳變摺疊掉的媒體時間（秒）。fMP4 以 tfdt 實測值為準，並扣掉仍在檔案裡的上一片；HLS-TS 以當前窗口 `EXTINF` 中位數估算 |
 | `bilirec_room_stream_enqueue_waits_total` | counter | 寫入隊列已滿、發送方等待的次數 |
 | `bilirec_room_stream_enqueue_wait_seconds_total` | counter | 寫入隊列等待累計秒數 |
 | `bilirec_room_stream_slow_flushes_total` | counter | 週期性或關閉時 flush 超過 3 秒的次數 |
