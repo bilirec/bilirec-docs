@@ -19,7 +19,7 @@ Content-Type: application/json
 }
 ```
 
-也可通過 query 傳參（與 JSON 字段同名，使用 snake_case）。**二者互斥**：服務端以是否聲明請求體為準（無 body 時只讀 query）；一旦帶有 body（含空 JSON 對象 `{}`），則只走 JSON、忽略 query。query 模式請勿附帶 body（例如 axios 使用 `undefined` 而非 `null`，避免發送字面量 `null`）。未在 JSON 中出現的字段按預設值處理（與 query 模式下「不傳」一致）。官方 Web 通過 query 傳參且不附帶請求體。
+也可只傳需要改動的字段。未出現的字段按預設值處理。請求必須帶 JSON body；沒有 body 會返回 `400`。
 
 ### duration_minutes
 
@@ -29,21 +29,17 @@ Content-Type: application/json
 | `-1` | 無限錄製 |
 | 正整數 | N 分鐘後自動停止 |
 
-### stream_profile / stream_profiles
+### stream_profiles
 
-允許的流格式清單（嚴格限制）。
-
-- **JSON body**：`stream_profiles` 字符串數組（推薦，與房間設定一致）。
-- **query**：`stream_profile`，單個值或英文逗號分隔（如 `hls-fmp4,hls-ts`）。
-- body 中若同時提供 `stream_profiles` 與 `stream_profile`，以 `stream_profiles` 為準。
+允許的流格式清單（嚴格限制），JSON 字段為字符串數組，與房間設定一致。
 
 | 值 | 說明 |
 | -- | ---- |
-| 不傳 / 空 | 允許全部格式；同畫質下按 HTTP-FLV → HLS-fMP4 → HLS-TS 排序嘗試 |
+| 不傳 / 空數組 | 允許全部格式；同畫質下按 HTTP-FLV → HLS-fMP4 → HLS-TS 排序嘗試 |
 | `http-flv` | 僅 HTTP-FLV |
 | `hls-ts` | 僅 HLS-TS |
 | `hls-fmp4` | 僅 HLS-fMP4 |
-| `hls-fmp4,hls-ts` | 僅允許所列格式（示例） |
+| `["hls-fmp4","hls-ts"]` | 僅允許所列格式（示例） |
 
 多選時只會在所選格式內嘗試；同畫質下仍按 FLV → fMP4 → TS 排序。
 
@@ -114,12 +110,6 @@ curl -X POST "http://127.0.0.1:8080/record/12345/start" \
   -d '{"duration_minutes":30,"stream_profiles":["http-flv"],"qn":150,"only_audio":true,"record_danmaku":true,"delete_oldest_on_low_disk":true}'
 ```
 
-仍可使用 query（例如腳本或舊版客戶端）：
-
-```bash
-curl -X POST "http://127.0.0.1:8080/record/12345/start?duration_minutes=30&stream_profile=http-flv&qn=150&only_audio=true&record_danmaku=true&delete_oldest_on_low_disk=true"
-```
-
 ### 錯誤響應
 
 | HTTP | 說明 |
@@ -145,10 +135,8 @@ POST /record/:roomID/stop
 POST /record/statuses
 Content-Type: application/json
 
-{ "roomIDs": [123, 456, 789] }
+{ "room_ids": [123, 456, 789] }
 ```
-
-也支持 query：`?roomIDs=123,456,789`
 
 ```json
 { "123": "recording", "456": "idle", "789": "recovering" }
@@ -162,7 +150,7 @@ Content-Type: application/json
 POST /record/stats
 Content-Type: application/json
 
-{ "roomIDs": [123, 456, 789] }
+{ "room_ids": [123, 456, 789] }
 ```
 
 ```json
