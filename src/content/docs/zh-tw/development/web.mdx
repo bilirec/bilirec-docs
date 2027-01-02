@@ -138,7 +138,18 @@ pnpm preview  # 本地預覽生產建置
 
 <Aside type="note" title="停留在舊版後端">
 
-官方 `app.bilirec.org` 只保證與較新的後端搭配使用，可兼容的最低後端版本會隨更新逐步提高。若你停留在更舊的後端，官方前端會拒絕連接；此時可自行部署較早的 bilirec-web（後續會提供 legacy 標籤，用於長期保留對舊後端的兼容）。
+官方 `app.bilirec.org` 只保證與較新的後端搭配使用。當前官方前端要求後端至少為 **v0.3.0**。版本更舊時，官方前端會拒絕連接。
+
+若必須停留在這類舊後端，請自行部署 [bilirec-web 的 `legacy` 標籤](https://github.com/bilirec/bilirec-web/tree/legacy)。該標籤固定在尚未去掉舊兼容的版本：
+
+```bash
+git clone --branch legacy --depth 1 https://github.com/bilirec/bilirec-web.git
+cd bilirec-web
+pnpm install
+pnpm build
+```
+
+然後按下方[手動部署](#手動部署)發佈 `dist/`。倉庫首頁的 Cloudflare 部署按鈕會取預設分支 `main` 的最新代碼，不會自動使用 `legacy`。
 
 </Aside>
 
@@ -232,7 +243,7 @@ FRONTEND_URLS=https://app.bilirec.org,https://viewer.example.com
 
 ### 手動部署
 
-自行部署時也可不使用 Cloudflare 按鈕：
+自行部署時也可不使用 Cloudflare 按鈕。若要連接舊版後端，先按上方說明檢出 `legacy` 標籤再建置：
 
 1. 執行 `pnpm build` 生成 `dist/`。
 2. 將 `dist/` 部署到任意靜態託管（Cloudflare Pages、Nginx、對象儲存 + CDN 等），或使用 `pnpm deploy`（`wrangler deploy`）。
